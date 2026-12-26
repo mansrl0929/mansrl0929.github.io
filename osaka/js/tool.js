@@ -1,10 +1,10 @@
 // ---------- 도구: 사진 번역, 일정 조정, 실시간 확인, 쇼핑 ----------
 Object.assign(IC,{tool:'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5',cam:'M4 8h4l1.500-2.500h5L16 8h4v11H4zM12 10a3.200 3.200 0 1 0 0 6.400a3.200 3.200 0 0 0 0-6.400',live:'M12 10.500a1.500 1.500 0 1 0 0 3a1.500 1.500 0 0 0 0-3M8 8a5.600 5.600 0 0 0 0 8M16 8a5.600 5.600 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14',time2:'M12 7v5l3 2M4 12a8 8 0 1 0 2.500-5.800M4 4v4h4',undo:'M9 7L4.500 11.500L9 16M5 11.500h9a5 5 0 0 1 0 10h-2',taxi:'M4 17v-4l2-5h12l2 5v4zM7 17v2M17 17v2M9.500 5h5v3M7.500 13.500h.01M16.500 13.500h.01'});
 const INC=!!window.claude;let TT='ph';
-const TBS=[['ph','cam','사진 번역'],['aj','time2','일정 조정'],['br','live','실시간'],['sh','shop','쇼핑']];
+const TBS=[['ph','cam','사진 번역'],['aj','time2','일정 조정'],['br','live','실시간'],['sh','shop','쇼핑'],['st','stamp','스탬프']];
 function toolView(){pn.innerHTML=`<div class="pg nar">${head('d1','도구','')}${seg2('tt',TBS,TT)}<div id="fp"></div></div>`;toolPane()}
-function toolPane(){const p=$('#fp');if(!p)return;p.className='box pn-'+TT;({ph:phPane,aj:ajPane,br:brPane,sh:shPane})[TT](p)}
-const toolSoft=()=>{if(TT==='sh'||(TT==='br'&&!BRC))toolPane()};
+function toolPane(){const p=$('#fp');if(!p)return;p.className=TT==='st'?'':'box pn-'+TT;({ph:phPane,aj:ajPane,br:brPane,sh:shPane,st:stPane})[TT](p)}
+const toolSoft=()=>{if(TT==='sh'||TT==='st'||(TT==='br'&&!BRC))toolPane()};
 const tripDay=()=>DAYS.find(d=>d.ymd===nowJ().ymd),uid=()=>Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);
 const aiErr=e=>e?.code==='not_granted'?'Claude 사용을 허용해야 작동. 다시 누르면 허용 창이 뜸.':e?.code==='rate_limited'?'사용량 한도에 걸림. 잠시 뒤 다시 시도.':e?.code==='image_rejected'?'이 사진은 읽을 수 없음. JPG나 PNG로 다시 시도.':e?.code==='invalid_json'?'결과가 끊김. 나눠서 찍어 다시 시도.':e?.code==='session_expired'?'로그인이 만료됨. 다시 로그인 필요.':'응답을 받지 못함. 연결 확인 후 다시 시도.';
 const wonS=y=>{const v=y*S.rate/100;return v<1e5?(Math.round(v/10)*10).toLocaleString('ko-KR')+'원':wonK(y)};
@@ -126,6 +126,9 @@ function shPane(p){const l=shL(),D=shDays(),def=SHD||(D.find(d=>d.ymd>=nowJ().ym
 function txDraw(){const e=$('#txo');if(!e)return;const v=+TXV||0,net=v/(1+TXR/100),b=Math.floor(v-net),ok=net>=5000;e.innerHTML=!v?'<p class="txo mut">같은 매장에서 같은 날 산 금액 합계 입력</p>':ok?`<p class="txo"><b>${yen(b)}</b> 환급 대상 <span>${wonS(b)}</span></p>`:`<p class="txo mut">대상 아님. ${yen(Math.ceil(5000*(1+TXR/100)-v))} 더 사면 대상</p>`}
 function shAdd(t,y,d){if(!t)return;put({sl:{['s'+uid()]:{t,y:Math.round(y)||0,d:d||SHD||$('#tsd')?.value||'d2',b:0}}});toolPane()}
 function shBuy(k){const v=S.sl[k];if(!v)return;const b=v.b?0:1;put({sl:{[k]:{b}}});if(b&&+v.y>0)put({pay:{['b'+k]:{d:(tripDay()||DAYS.find(d=>d.id===v.d)||curDay()).id,c:'shop',n:v.t,y:+v.y,w:PW,t:Date.now()}}});else if(S.pay['b'+k])put({pay:{['b'+k]:{y:0,d:'',x:1}}});toolPane();if(b)toast(+v.y>0?`${v.t} ${yen(v.y)} 지출 기록`:`${v.t} 구매 완료`)}
+
+// ---------- 스탬프 ----------
+function stPane(p){const n=ALL.filter(x=>S.done[x.id]).length;p.innerHTML=`<div class="box sbh"><div><b>${n}<small> / ${ALL.length}</small></b></div><div class="pr"><i style="width:${n/ALL.length*100}%"></i></div></div>${DAYS.map(d=>{const k=d.st.filter(x=>S.done[x.id]).length;return `<div class="box sbx"><h2>${d.dt} ${d.city} <span style="font-size:15px">${k}/${d.st.length}</span></h2><div class="sg1">${d.st.map(x=>`<button data-v="${x.id}" class="${S.done[x.id]?'on':''}" style="--r:${(x.i*37%17)-8}deg" aria-label="${x.n}">${stampSvg(x,!!S.done[x.id])}<small>${x.n}</small></button>`).join('')}</div></div>`}).join('')}`}
 
 // ---------- 정산 ----------
 let PW=+(()=>{try{return localStorage.getItem('osk27-pw')}catch(e){}})()||0;
