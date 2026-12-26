@@ -83,7 +83,7 @@ function dayView(d){const k=DAYS.indexOf(d),a0=Math.floor(eff(d.st[0])/60)*60,l=
  let pr=HM[d.id],h=d.pre?legHtml(d.pre,pr,d.st[0].a):'',nd=false;d.s.forEach((x,i)=>{if(x.n){if(td&&!nd&&eff(x)>n.m){nd=true;h+=`<div class="nw" id="nw">지금 ${hm(n.m)}</div>`}h+=card(x);pr=x.a}else h+=legHtml(x,pr,d.s[i+1].a)});
  let ks=d.st.filter(isKey);if(ks.length<4)ks=d.st.filter(x=>x.c!=='stay');
  const rain=wet(v),has=d.st.some(x=>RAINY[x.id]);
- pn.innerHTML=`<header class="hero" data-sc="${d.id}"><div class="art"></div><canvas></canvas><div class="tx"><p>${k+1}일차, ${d.dt} (${d.w}) ${d.city}</p><h1>${d.ti}</h1><p>${d.su}</p><span class="cd">${icon('clock')}<span id="cd">${countdown()}</span></span><div class="hb"><button data-story="${d.id}">${icon('play')}하루 미리보기</button><a href="#tool-ph">${icon('cam')}사진 번역</a><button class="hc" data-cur>${icon('swap2')}환율</button></div></div></header>
+ pn.innerHTML=`<header class="hero" data-sc="${d.id}"><div class="art"></div><canvas></canvas><div class="tx"><p>${k+1}일차, ${d.dt} (${d.w}) ${d.city}</p><h1>${d.ti}</h1><p>${d.su}</p><span class="cd">${icon('clock')}<span id="cd">${countdown()}</span></span><div class="hb"><button data-story="${d.id}">${icon('play')}하루 미리보기</button></div></div></header>
  <div class="in"><div id="nc">${nowCard(d)}</div>${wxHtml(d)}
  ${d.id==='d6'?`<a class="ub" href="#usj">${thumb('HD','ncoast')}<span><b>유니버설 공략</b><small>어트랙션 순서, 싱글라이더, 시간대별 대기, 파크 지도</small></span>${icon('next')}</a>`:''}
  ${has?`<button class="rp" id="rp" aria-pressed="${!!S.rain[d.id]}">${icon('rain')}<span><b>우천 코스 ${S.rain[d.id]?'켜짐':'보기'}</b>${rain?`비 예보${num(v.pop)!==null?` ${num(v.pop)}%`:''}. 켜면 대체 코스 표시`:'비 올 때 켜기'}</span><i class="sw"></i></button>`:''}
