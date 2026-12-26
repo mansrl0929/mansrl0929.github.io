@@ -1,4 +1,4 @@
-# kickoff-mky
+# kickoff
 
 개인이 혼자 보려고 만든 비공식 팬 페이지예요.
 
