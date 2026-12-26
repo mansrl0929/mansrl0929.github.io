@@ -86,9 +86,9 @@ function jpPane(p){const l=JPN.map((j,i)=>[j,i]).filter(([j])=>JC==='all'||jgOf(
  p.innerHTML=`<div class="cq2">${JG.map(([k,t])=>`<button class="bt s" data-jc="${k}" aria-pressed="${JC===k}">${t}</button>`).join('')}</div><ul class="jl">${l.map(([j,i])=>`<li><button data-jp="${i}"><b>${j[0]}</b><span lang="ja">${j[1]}</span><small>${j[2]}</small></button>${sayBtn(j[1])}</li>`).join('')}</ul>${JC==='all'||JC==='sos'?`<h3 class="uh">긴급 연락처</h3><div class="so">${SOS.map(([n,t,l])=>`<a href="tel:${l}"><b>${n}</b><span>${t}</span></a>`).join('')}</div>`:''}`}
 
 // 메모
-function mmPane(p){p.innerHTML=`<div class="m2"><div><textarea class="fi" id="memo" placeholder="예약 번호, 좌석, 살 것" aria-label="메모">${esc(S.memo.all||'')}</textarea><p class="src" id="syn">${syncText()}</p></div><div>
+function mmPane(p){p.innerHTML=`<div class="m2"><div><textarea class="fi" id="memo" placeholder="예약 번호, 좌석, 살 것" aria-label="메모">${esc(S.memo.all||'')}</textarea><p class="src" id="syn">${syncText()}</p>${mvHtml()}</div><div>
  ${FACTS.filter(f=>f[0]!=='급할 때').map(([a,b])=>`<details class="fq"><summary>${a}</summary><p>${b}</p></details>`).join('')}
- <details class="fq"><summary>출처</summary><p>${SRC.map(([t,u])=>`<a href="${u}" ${EXT}>${t}</a>`).join(', ')}</p><p class="src">지도 © OpenStreetMap 기여자, OpenMapTiles, OpenFreeMap. 철도 Seo-4d696b75/station_database(CC BY 4.0). 도보 경로 OSRM. 예보 일본 기상청, MET Norway(CC BY 4.0). 사진 위키미디어 공용. '예시' 표시는 해당 가게가 아닌 같은 음식의 사진.</p></details></div></div>`;
+ <details class="fq"><summary>출처</summary><p>${SRC.map(([t,u])=>`<a href="${u}" ${EXT}>${t}</a>`).join(', ')}</p><p class="src">지도 © OpenStreetMap 기여자, OpenMapTiles, OpenFreeMap. 철도 Seo-4d696b75/station_database(CC BY 4.0). 도보 경로 OSRM. 예보 일본 기상청, MET Norway(CC BY 4.0)${INC?'':', 자동 갱신 <a href="https://open-meteo.com/" '+EXT+'>Open-Meteo</a>(<a href="https://creativecommons.org/licenses/by/4.0/" '+EXT+'>CC BY 4.0</a>)'}. 사진 위키미디어 공용. '예시' 표시는 해당 가게가 아닌 같은 음식의 사진.</p></details></div></div>`;
  let t;$('#memo').oninput=e=>{clearTimeout(t);t=setTimeout(()=>put({memo:{all:e.target.value}}),700)}}
 
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
