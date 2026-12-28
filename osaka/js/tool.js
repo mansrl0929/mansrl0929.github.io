@@ -15,7 +15,7 @@ const legTo=x=>{const l=x.day.s,i=l.indexOf(x);return i?(l[i-1].n?null:l[i-1]):x
 // a에서 b까지 걸리는 분. 이웃이면 조사한 값, 건너뛰면 합과 추정치 중 짧은 쪽
 function trv(a,b){if(!a)return legTo(b)?.gm||0;const st=b.day.st,i=st.indexOf(a),j=st.indexOf(b);let s=0;for(let k=i+1;k<=j;k++)s+=legTo(st[k])?.gm||0;if(j-i===1)return s;const m=hav(a.a,b.a),e=m<1700?walkMin(m):Math.round(16+m/1000*2.6);return Math.min(s,e)}
 const AW=x=>x.c==='stay'||['d5-8','d8-5','d8-6'].includes(x.id)?99:x.rs?60:x.key?5:x.opt?1:['eat','wagyu'].includes(x.c)?4:x.c==='sweet'?2:3;
-const AMIN=x=>x.c==='go'?x.m:Math.max(10,Math.round(x.m*(x.rs?.8:x.c==='stay'?.25:x.c==='eat'?.7:x.c==='shop'?.35:.55)/5)*5);
+const AMIN=x=>x.c==='go'&&x.id!=='d1-13'?x.m:Math.max(10,Math.round(x.m*(x.rs?.8:x.c==='stay'?.25:x.c==='eat'?.7:x.c==='shop'?.35:.55)/5)*5);
 const ABY={'d8-5':'14:35'};
 function sim(R,k,from,T){let t=T,p=from,bad=[];const o=[];R.forEach(x=>{t+=trv(p,x);const s=Math.max(t,mins(x.t)),m=k?Math.max(AMIN(x),Math.round((x.m-(x.m-AMIN(x))*k)/5)*5):x.m,by=x.by||ABY[x.id];if(x.rs&&s>mins(x.t)+10)bad.push([x,`예약 ${x.t}보다 ${s-mins(x.t)}분 늦음`]);else if(by&&s>mins(by))bad.push([x,`${x.c==='go'||x.c==='stay'?'마감':'최종 입장'} ${by} 지남`]);o.push({x,s,m});t=s+m;p=x});return {o,bad,end:t}}
 
