@@ -2,15 +2,12 @@
 const ytb=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q),gimg=q=>'https://www.google.com/search?udm=2&q='+encodeURIComponent(q);
 const OI=s=>['한국어 안내','https://osaka-info.jp/ko/spot/'+s+'/'],OF=u=>['공식',u];
 const INFO={
-'d1-1':{w:'오사카 남쪽 인공섬 공항. 입국심사, 수하물, 세관 순서로 통과한 뒤 난카이 라피트로 시내 이동.',h:['비행기에서 Visit Japan Web QR 켜 두기','입국심사대에서 지문·사진','짐 찾고 세관에서 QR 다시 보여주기','2층 연결 통로로 난카이 역 이동, 라피트 표 구입'],l:[['입국 QR 등록','https://services.digital.go.jp/ko/visit-japan-web/'],['라피트 안내','https://www.nankai.co.jp/traffic/express/rapit.html']],q:'간사이공항 라피트 타는 법'},
 'd1-2':{w:'신세카이 옆 호텔. 12.28–12.31 3박.',q:'히요리 호텔 오사카 신세카이'},
 'd1-3':{w:'1956년에 다시 세운 높이 108m 전망탑. 5층 황금 전망대에 행운의 신 빌리켄 동상이 있음.',h:['온라인에서 입장 시간까지 고른 표 사기','지하로 들어가 엘리베이터로 5층','빌리켄 발바닥 만지기'],l:[['예매','https://ars-tsutenkaku.triplabo.jp'],OF('https://www.tsutenkaku.co.jp/'),OI('tsutenkaku')],q:'오사카 통천각 전망대'},
 'd1-4':{w:'통천각 외벽을 감싼 길이 60m 미끄럼틀. 높이 22m에서 지하 1층까지 약 10초.',h:['1층 매표소나 온라인에서 표 구입 (전망대 표와 별도)','지하 1층 무료 로커에 폰, 가방, 모자까지 넣기','헬멧을 쓰고 자루에 다리를 넣어 앉기','약 30도 경사를 10초에 하강'],l:[['예매','https://ars-tsutenkaku.triplabo.jp'],OF('https://www.tsutenkaku.co.jp/tour/tower-slider.html'),OI('tsutenkaku')],q:'통천각 타워 슬라이더',x:'음주 후 탑승 불가.'},
 'd1-5':{w:'고기, 새우, 채소를 꼬치에 꽂아 튀긴 오사카 음식. 다루마는 1929년 창업한 원조집. 도테야키는 소 힘줄 된장 조림.',h:['자리에 앉으면 음료부터 주문','꼬치는 개수로 주문, 모둠이 편함','소스에 담그는 것은 먹기 전 한 번만. 더 필요하면 양배추로 떠서 뿌리기'],l:[OF('https://www.kushikatu-daruma.com/'),OI('shinsekai')],q:'신세카이 다루마 쿠시카츠'},
-'d1-6':{w:'신세카이 남쪽의 아케이드 골목. 장기 두는 가게와 선술집이 모여 있음. 믹스주스는 우유와 과일을 간 음료.',l:[OI('janjan-yokocho-alley'),OI('shinsekai')],q:'잔잔요코초 믹스주스'},
 'd1-7':{w:'유럽풍과 아시아풍 탕을 층별로 꾸민 대형 목욕탕 건물. 남녀가 쓰는 층은 달마다 바뀜.',l:[['안내 (일본어)','https://www.jalan.net/kankou/spt_guide000000188752/']],q:'오사카 스파월드 온천',x:'문신이 있으면 입장 불가.'},
 'd2-1':{w:'\'오사카의 부엌\'이라 불리는 580m 지붕 시장. 굴, 성게, 참치를 그 자리에서 구워 주거나 회로 썰어 줌.',l:[OI('kuromon-market')],q:'구로몬 시장 먹거리'},
-'d2-2':{w:'높이 12m 사자머리 건물로 유명한 신사. 액운을 삼켜 준다고 전해짐.',l:[OF('https://nambayasaka.jp/')],q:'난바 야사카 신사 사자'},
 'd2-3':{w:'80년 된 오코노미야키집. 야마이모야키는 밀가루 없이 참마만 갈아 넣어 폭신하고, 미즈노야키는 해산물과 고기가 모두 들어간 대표 메뉴.',h:['문 앞 줄에 서면 직원이 순서대로 부름','철판은 직원이 구워 주고, 작은 주걱으로 잘라 먹기'],l:[OF('http://www.mizuno-osaka.com/'),OI('dotonbori')],q:'미즈노 오코노미야키 도톤보리'},
 'd2-4':{w:'구울 때마다 종을 울리는 오사카 명물 치즈케이크. 바닥에 건포도가 깔려 있음.',l:[OF('https://www.rikuro.co.jp/')],q:'리쿠로오지상 치즈케이크 난바'},
 'd2-5':{w:'신사이바시스지는 600m 아케이드, 오렌지스트리트는 편집숍과 스니커즈, 아메리카무라는 빈티지 의류 중심.',h:['여권 지참. 면세 매장에서 보여주기','백화점 먼저, 골목 편집숍은 나중에 (짐이 적을 때)'],l:[OI('shinsaibashi-suji-shopping-street'),['다이마루 백화점','https://www.daimaru.co.jp/shinsaibashi/']],q:'신사이바시 오렌지스트리트 쇼핑'},
